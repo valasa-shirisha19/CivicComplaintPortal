@@ -1,0 +1,6 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Register | CivicConnect</title><link rel="stylesheet" href="{% static 'pages/style.css' %}"></head>
+<body class="auth-page">
+<main class="auth-shell"><a class="auth-brand" href="{% url 'home' %}">Civic<span>Connect</span></a><section class="auth-card"><p class="tagline">JOIN CIVICCONNECT</p><h1>Create account</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit" class="auth-submit">Register</button></form><p class="auth-switch">Already registered? <a href="{% url 'login' %}">Login</a></p></section></main>
+</body></html>

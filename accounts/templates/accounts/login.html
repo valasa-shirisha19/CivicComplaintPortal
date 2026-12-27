@@ -1,0 +1,6 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login | CivicConnect</title><link rel="stylesheet" href="{% static 'pages/style.css' %}"></head>
+<body class="auth-page">
+<main class="auth-shell"><a class="auth-brand" href="{% url 'home' %}">Civic<span>Connect</span></a><section class="auth-card"><p class="tagline">CITIZEN PORTAL</p><h1>Welcome back</h1>{% if form.errors %}<p class="form-error">Your username or password is incorrect.</p>{% endif %}<form method="post">{% csrf_token %}<label for="id_username">Username</label>{{ form.username }}<label for="id_password">Password</label>{{ form.password }}<button type="submit" class="auth-submit">Login</button></form><p class="auth-switch">New citizen? <a href="{% url 'register' %}">Create an account</a></p></section></main>
+</body></html>
